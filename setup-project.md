@@ -68,5 +68,16 @@ message.setText("Hello World!");
 em.persist(message);
 tx.commit();
 // INSERT into MESSAGE (ID, TEXT) values (1, 'Hello World!')
+
+tx.begin();
+List<Message> messages =
+em.createQuery("select m from Message m").getResultList();
+// SELECT * from MESSAGE
+assertEquals(messages.size(), 1);
+assertEquals(messages.get(0).getText(), "Hello World!");
+messages.get(0).setText("Take me to your leader!");
+tx.commit();
+// UPDATE MESSAGE set TEXT = 'Take me to your leader!' where ID = 1
+
 em.close();
 ```
