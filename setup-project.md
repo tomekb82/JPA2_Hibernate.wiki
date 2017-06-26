@@ -53,3 +53,20 @@ this.text = text;
 }
 }
 ```
+
+- query DB
+
+```
+EntityManagerFactory emf =
+Persistence.createEntityManagerFactory("HelloWorldPU");
+
+UserTransaction tx = TM.getUserTransaction();
+tx.begin();
+EntityManager em = emf.createEntityManager();
+Message message = new Message();
+message.setText("Hello World!");
+em.persist(message);
+tx.commit();
+// INSERT into MESSAGE (ID, TEXT) values (1, 'Hello World!')
+em.close();
+```
