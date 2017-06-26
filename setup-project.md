@@ -31,3 +31,25 @@ http://xmlns.jcp.org/xml/ns/persistence_2_1.xsd">
    </persistence-unit>
 </persistence>
 ```
+
+- simple class
+
+```
+package org.jpwh.model.helloworld;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+@Entity
+public class Message {
+@Id
+@GeneratedValue
+private Long id;
+private String text;
+public String getText() {
+return text;
+}
+public void setText(String text) {
+this.text = text;
+}
+}
+```
