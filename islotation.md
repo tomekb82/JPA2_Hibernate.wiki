@@ -21,6 +21,7 @@ query that would return the row. A crude mechanism is exclusively locking the
 entire database table after a write, so no phantom reads can occur.
 
 
+============================================
 
 - Lost update: two transactions update the same data without isolation.
 - Dirty read: transaction A reads uncommitted data from transaction B.
