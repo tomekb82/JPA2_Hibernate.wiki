@@ -19,3 +19,11 @@ DBMS must instead provide some other mechanism that prevents a newly
 inserted row from becoming visible to a transaction that has already executed a
 query that would return the row. A crude mechanism is exclusively locking the
 entire database table after a write, so no phantom reads can occur.
+
+
+
+# Lost update: two transactions update the same data without isolation.
+# Dirty read: transaction A reads uncommitted data from transaction B.
+# Unrepeatable read: transaction A executes two non-repeatable reads.
+# Last commit wins: transaction B overwrites changes made by A.
+# Phantom read: transaction A reads new data in the second SELECT.
