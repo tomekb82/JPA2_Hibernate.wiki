@@ -22,8 +22,8 @@ entire database table after a write, so no phantom reads can occur.
 
 
 
-# Lost update: two transactions update the same data without isolation.
-# Dirty read: transaction A reads uncommitted data from transaction B.
-# Unrepeatable read: transaction A executes two non-repeatable reads.
-# Last commit wins: transaction B overwrites changes made by A.
-# Phantom read: transaction A reads new data in the second SELECT.
+- Lost update: two transactions update the same data without isolation.
+- Dirty read: transaction A reads uncommitted data from transaction B.
+- Unrepeatable read: transaction A executes two non-repeatable reads.
+- Last commit wins: transaction B overwrites changes made by A.
+- Phantom read: transaction A reads new data in the second SELECT.
