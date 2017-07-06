@@ -33,6 +33,7 @@ ParameterExpression<String> p =
 cb.parameter(String.class, "dept");
 criteria.add(cb.equal(emp.get("dept").get("name"), p));
 }
+```
 
 - set criteria
 ```
