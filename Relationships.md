@@ -45,9 +45,24 @@ private ParkingSpace parkingSpace;
 ```
 ## bidirectional One-to-one (mapped by)
 
-This is achieved by adding the @OneToOne relationship annotation on the employee field. As part of the annotation, we must add a mappedBy element to indicate that the owning side is the Employee, not the ParkingSpace. Because
+- This is achieved by adding the @OneToOne relationship annotation on the employee field. As part of the annotation, we must add a mappedBy element to indicate that the owning side is the Employee, not the ParkingSpace. Because
 ParkingSpace is the inverse side of the relationship, it does not have to supply the join column
 information.
+
+- The mappedBy element in the one-to-one mapping of the employee attribute of ParkingSpace is
+needed to refer to the parkingSpace attribute in the Employee class. The value of mappedBy is the name of
+the attribute in the owning entity that points back to the inverse entity.
+The two rules, then, for bidirectional one-to-one associations are the following:
+• The @JoinColumn annotation goes on the mapping of the entity that is mapped to
+the table containing the join column, or the owner of the relationship. This might
+be on either side of the association.
+• The mappedBy element should be specified in the @OneToOne annotation in the
+entity that does not define a join column, or the inverse side of the relationship.
+It would not be legal to have a bidirectional association that had mappedBy on both sides, just as it
+would be incorrect to not have it on either side. The difference is that if it were absent on both sides of
+the relationship, the provider would treat each side as an independent unidirectional relationship.
+This would be fine except that it would assume that each side was the owner and that each had a join
+column.
 
 ```
 @Entity
