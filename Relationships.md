@@ -42,5 +42,9 @@ private ParkingSpace parkingSpace;
 // ...
 }
 ```
+- bidirectiona One-to-one
 
+This is achieved by adding the @OneToOne relationship annotation on the employee field. As part of the annotation, we must add a mappedBy element to indicate that the owning side is the Employee, not the ParkingSpace. Because
+ParkingSpace is the inverse side of the relationship, it does not have to supply the join column
+information.
 
