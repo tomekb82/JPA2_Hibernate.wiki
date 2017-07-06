@@ -14,3 +14,14 @@ owning side.
 To specify the name of the join column, the name element is used. For example, the
 @JoinColumn(name="DEPT_ID") annotation means that the DEPT_ID column in the source entity table is
 the foreign key to the target entity table, whatever the target entity of the relationship happens to be.
+```
+@Entity
+public class Employee {
+@Id private int id;
+@ManyToOne
+@JoinColumn(name="DEPT_ID")
+private Department department;
+// ...
+}
+```
+
