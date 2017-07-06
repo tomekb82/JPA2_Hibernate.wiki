@@ -98,3 +98,40 @@ private Employee employee;
 // ...
 }
 ```
+
+# Many-to-Many
+
+- there are no join columns on either side of the relationship. You will
+see in the next section that the only way to implement a many-to-many relationship is with a separate
+join table.
+
+- The consequence of not having any join columns in either of the entity tables is that there is
+no way to determine which side is the owner of the relationship. Because every bidirectional
+relationship has to have both an owning side and an inverse side, we must pick one of the two entities
+to be the owner. In this example, we picked Employee to be owner of the relationship, but we could have
+just as easily picked Project instead. As in every other bidirectional relationship, the inverse side must
+use the mappedBy element to identify the owning attribute.
+
+```
+@Entity
+public class Employee {
+@Id private int id;
+private String name;
+@ManyToMany
+private Collection<Project> projects;
+// ...
+}
+@Entity
+public class Project {
+@Id private int id;
+private String name;
+@ManyToMany(mappedBy="projects")
+private Collection<Employee> employees;
+// ...
+}
+```
+
+
+
+
+
