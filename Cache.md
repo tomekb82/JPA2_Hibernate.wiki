@@ -20,7 +20,7 @@ instance. If it does, a new Employee instance with id 100 is created from the sh
 the persistence context, and the new managed instance is returned to the caller. 
 
 table/column caching (jdbc driver cache)
-If it is not in the shared
+- If it is not in the shared
 cache, an SQL query is generated to select the entity from the database. The JDBC driver may have some
 data cached, so it could short-circuit the select clause and return at least part of the needed data. The
 resulting query data is then composed into an object and passed back. That object is inserted into the
