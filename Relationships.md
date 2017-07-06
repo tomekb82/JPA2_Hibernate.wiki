@@ -131,7 +131,29 @@ private Collection<Employee> employees;
 }
 ```
 
+### @JoinTable
 
+- A join table consists simply of two foreign key or join columns to refer to each of the two entity
+types in the relationship. A collection of entities is then mapped as multiple rows in the table, each of
+which associates one entity with another
+
+- columns in the join table are distinguished by means of the owning and inverse sides. The join
+column to the owning side is described in the joinColumns element, while the join column to the
+inverse side is specified by the inverseJoinColumns element
+
+```
+@Entity
+public class Employee {
+@Id private int id;
+private String name;
+@ManyToMany
+@JoinTable(name="EMP_PROJ",
+joinColumns=@JoinColumn(name="EMP_ID"),
+inverseJoinColumns=@JoinColumn(name="PROJ_ID"))
+private Collection<Project> projects;
+// ...
+}
+```
 
 
 
