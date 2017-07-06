@@ -1,5 +1,6 @@
 
-# general
+# general - @JoinColumn
+
 - In almost every relationship, independent of source and target sides, one of the two sides will
 have the join column in its table. That side is called the owning side or the owner of the relationship.
 The side that does not have the join column is called the non-owning or inverse side.
@@ -42,9 +43,20 @@ private ParkingSpace parkingSpace;
 // ...
 }
 ```
-- bidirectiona One-to-one
+## bidirectional One-to-one (mapped by)
 
 This is achieved by adding the @OneToOne relationship annotation on the employee field. As part of the annotation, we must add a mappedBy element to indicate that the owning side is the Employee, not the ParkingSpace. Because
 ParkingSpace is the inverse side of the relationship, it does not have to supply the join column
 information.
 
+```
+@Entity
+public class ParkingSpace {
+@Id private int id;
+private int lot;
+private String location;
+@OneToOne(mappedBy="parkingSpace")
+private Employee employee;
+// ...
+}
+```
