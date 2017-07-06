@@ -53,9 +53,11 @@ information.
 needed to refer to the parkingSpace attribute in the Employee class. The value of mappedBy is the name of
 the attribute in the owning entity that points back to the inverse entity.
 The two rules, then, for bidirectional one-to-one associations are the following:
+
 -- The @JoinColumn annotation goes on the mapping of the entity that is mapped to
 the table containing the join column, or the owner of the relationship. This might
 be on either side of the association.
+
 -- The mappedBy element should be specified in the @OneToOne annotation in the
 entity that does not define a join column, or the inverse side of the relationship.
 It would not be legal to have a bidirectional association that had mappedBy on both sides, just as it
