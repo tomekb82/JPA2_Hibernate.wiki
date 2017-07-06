@@ -1,0 +1,16 @@
+
+# general
+- In almost every relationship, independent of source and target sides, one of the two sides will
+have the join column in its table. That side is called the owning side or the owner of the relationship.
+The side that does not have the join column is called the non-owning or inverse side.
+- Ownership is important for mapping because the physical annotations that define the mappings to
+the columns in the database (for example, @JoinColumn) are always defined on the owning side of the
+relationship. If they are not there, the values are defaulted from the perspective of the attribute on the
+owning side.
+
+# Many-to-One
+- Many-to-one mappings are always on the owning side of a relationship, so if there is a
+@JoinColumn to be found in the relationship that has a many-to-one side, that is where it will be located.
+To specify the name of the join column, the name element is used. For example, the
+@JoinColumn(name="DEPT_ID") annotation means that the DEPT_ID column in the source entity table is
+the foreign key to the target entity table, whatever the target entity of the relationship happens to be.
