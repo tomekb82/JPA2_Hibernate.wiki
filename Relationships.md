@@ -25,3 +25,22 @@ private Department department;
 }
 ```
 
+# One-to-One
+
+-one-to-one mappings are almost the same as many-to-one mappings except that
+only one instance of the source entity can refer to the same target entity instance. In other words, the
+target entity instance is not shared among the source entity instances
+
+```
+@Entity
+public class Employee {
+@Id private int id;
+private String name;
+@OneToOne
+@JoinColumn(name="PSPACE_ID")
+private ParkingSpace parkingSpace;
+// ...
+}
+```
+
+
