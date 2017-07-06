@@ -14,3 +14,7 @@ LEFT JOIN/LEFT OUTER JOIN keyword returns all records from the left table (table
 SELECT e, d
 FROM Employee e LEFT JOIN e.department d
 ```
+
+- Fetch joins are intended to help application designers optimize their database access and prepare query
+results. They allow queries to specify one or more relationships that should be navigated
+and prefetched by the query engine so that they are not lazy loaded later at runtime.
