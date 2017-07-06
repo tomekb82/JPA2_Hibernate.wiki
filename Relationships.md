@@ -26,6 +26,27 @@ private Department department;
 }
 ```
 
+## bidirectional - changes in ont-to-many side
+
+- mappedBy nedded
+```
+@Entity
+public class Department {
+@Id private int id;
+private String name;
+@OneToMany(mappedBy="department")
+private Collection<Employee> employees;
+// ...
+}
+```
+
+There are two important points to remember when defining bidirectional one-to-many (or
+many-to-one) relationships:
+- The many-to-one side is the owning side, so the join column is defined on that
+side.
+-  The one-to-many mapping is the inverse side, so the mappedBy element must be
+used.
+
 # One-to-One
 
 -one-to-one mappings are almost the same as many-to-one mappings except that
