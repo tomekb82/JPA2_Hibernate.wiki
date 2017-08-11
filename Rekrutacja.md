@@ -1,3 +1,24 @@
+## JS1
+
+event queue : setTimeout(function(){}, 0) - wykona sie po wykonaniu funkcji,
+
+generalnie JS jest jednowatkowy, ale sa clousures ktore ciagna ze soba kontekst
+
+js jest zdarzeniowy
+
+clousures - przekazywanie funkcji(np.do innych funkcji lub ich zwracania przez return) - tworzenie i utrzymywanie clousures, zmienne są 'ciagniete' z wywolaniach
+
+- ES6:let,const - nie mozna ledeklarowac zmiennych ponownie
+
+- czyszczenie tablicy arr.length = 0 lub arr.splice(0,rozmiar_tablicy)
+
+- sprawdzenie czy obiekt jest tablica Array.isArray(x)
+
+przechodzenie po DOM'ie - przechodzimy po CSS od lewej i sprawdzamy jakie są selektory
+dlatego selektory długie są niewydajne (patrz BEM - jak pisac wyjane CSSy)
+
+[ngModel] (ngModelChange)
+
 ### JS/AngularJS
 
 - hoisting - is JavaScript's default behavior of moving declarations to the top.
