@@ -4,6 +4,17 @@
 
 Initializations are Not Hoisted
 
+Let's summarise what we've learned so far:
+
+    While using es5 var, trying to use undeclared variables will lead to the variable being assigned a value of undefined upon hoisting.
+    While using es6 let and const, using undeclared variables will lead to a Reference Error because the variable remains uninitialised at execution.
+
+Therefore,
+
+    We should make it a habit to declare and initialise JavaScript variables before use.
+    Using strict mode in JavaScript es5 can help expose undeclared variables.
+
+
 funkcje
 
 ```
