@@ -1,10 +1,51 @@
-### AngularJS
+### JS/AngularJS
+
+- hoisting - is JavaScript's default behavior of moving declarations to the top.
+
+Initializations are Not Hoisted
+
+funkcje
+
+```
+// Function declarations
+hoisted(); // Output: "This function has been hoisted."
+
+function hoisted() {
+  console.log('This function has been hoisted.');
+};
+
+//Function expressions, however are not hoisted.
+expression(); //Output: "TypeError: expression is not a function
+
+var expression = function() {
+  console.log('Will this work?');
+};
+
+```
+- apply(tab[]), call(a1,o2,...)
+
+- wartosc boolean dla string to true
+
+```
+var a ="text" && 1; //true
+
+var b = "text";
+var c = !!b; // false
+```
 
 - "::" - one way data binding
 
 - wywmuszenie cyklu digest:
 
 applyAsync(), $timeout
+
+- Object.create() - kopiowanie prototypu z obiektów (nie uruchamia konstruktora w odróznienia od operatora new Object())
+
+method creates a new object with the specified prototype object and properties.
+
+```
+Dog.prototype = Object.create(Animal.prototype)
+```
 
 - Object.assign() 
 
